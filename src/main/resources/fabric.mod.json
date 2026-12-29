@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "lucy",
+  "version": "0.1.0",
+  "name": "Lucy",
+  "description": "A lightweight performance client.",
+  "environment": "client",
+  "entrypoints": { "client": ["lucy.LucyClient"] },
+  "depends": { "fabricloader": ">=0.19.3", "minecraft": "~26.2", "java": ">=25", "fabric-api": "*" }
+}
