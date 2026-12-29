@@ -1,0 +1,19 @@
+package lucy;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+
+public class LucyClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("lucy", "hud"), (graphics, delta) -> {
+            Minecraft mc = Minecraft.getInstance();
+            Runtime rt = Runtime.getRuntime();
+            long used = (rt.totalMemory() - rt.freeMemory()) / 1048576;
+            String text = "Lucy | " + mc.getFps() + " FPS | " + used + " MB";
+            graphics.text(mc.font, text, 4, 4, 0xFFFFFFFF);
+        });
+    }
+}
