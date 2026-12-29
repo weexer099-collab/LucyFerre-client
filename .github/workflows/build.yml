@@ -12,8 +12,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
-      - run: gradle build
+      - run: unzip -o Lucy-full.zip -d app
+      - run: gradle -p app build
       - uses: actions/upload-artifact@v4
         with:
           name: Lucy
-          path: build/libs/*.jar
+          path: app/build/libs/*.jar
