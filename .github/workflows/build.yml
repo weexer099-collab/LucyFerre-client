@@ -1,19 +1,19 @@
-package lucy;
-
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
-import net.minecraft.client.Minecraft;
-import net.minecraft.resources.Identifier;
-
-public class LucyClient implements ClientModInitializer {
-    @Override
-    public void onInitializeClient() {
-        HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("lucy", "hud"), (graphics, delta) -> {
-            Minecraft mc = Minecraft.getInstance();
-            Runtime rt = Runtime.getRuntime();
-            long used = (rt.totalMemory() - rt.freeMemory()) / 1048576;
-            String text = "Lucy | " + mc.getFps() + " FPS | " + used + " MB";
-            graphics.text(mc.font, text, 4, 4, 0xFFFFFFFF);
-        });
-    }
-}
+name: Build Lucy
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: current
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Lucy
+          path: build/libs/*.jar
